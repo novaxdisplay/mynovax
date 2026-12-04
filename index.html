@@ -30,7 +30,7 @@
 <div class="field"><label>Сборка</label><select id="build"></select><div id="buildHint" class="hint"></div></div>
 <div class="field"><label>Шаг пикселя</label><select id="pitch"></select><div id="pitchHint" class="hint"></div></div>
 <div class="field" id="moduleSKUField"><label for="moduleSKU">LED-модуль — размер и SMD</label><select id="moduleSKU"></select><div id="moduleSKUHint" class="hint"></div></div>
-<div class="field"><label for="supplier">Прайс поставщика</label><select id="supplier"><option value="ledart">LEDART · сентябрь 2026</option><option value="ultra">ULTRA LED · файл «19 08»</option><option value="mixed">Комбинированная смета · дешевле за совместимую позицию</option></select><div id="supplierHint" class="hint">Сравниваются только подтверждённые совместимые позиции. Отсутствующая цена требует ручного заполнения; поставщик указан в закупочной смете.</div></div>
+<div class="field"><label for="supplier">Прайс поставщика</label><select id="supplier"><option value="ledart">LEDART · обновление 04.12.2026</option><option value="ultra">ULTRA LED · обновление 04.12.2026</option><option value="mixed">Комбинированная смета · дешевле за совместимую позицию</option></select><div id="priceRevision" class="hint"><strong>Прайсы обновлены 04.12.2026</strong> · LEDART: оптовый и дилерский. ULTRA LED: файл «декабря», дата в документе 22.10.2026.</div><div id="supplierHint" class="hint">Сравниваются только подтверждённые совместимые позиции. Отсутствующая цена требует ручного заполнения; поставщик указан в закупочной смете.</div></div>
 <div id="tickerOptions" hidden>
 <div class="field"><label for="tickerLED">Модуль P10 — технология и цвет</label><select id="tickerLED"><option value="smd-red">SMD красный</option><option value="smd-green">SMD зелёный суперяркий</option><option value="smd-white">SMD белый</option><option value="dip-red">DIP красный, без шлейфа</option><option value="dip-green">DIP зелёный, без шлейфа</option><option value="dip-white">DIP белый</option><option value="dip-blue">DIP синий</option><option value="dip-dual">DIP двухцветный</option><option value="rgb-4s">RGB SMD3535, 4s</option><option value="rgb-2s">RGB SMD3535, 2s</option></select></div>
 <div class="field"><label for="tickerLocation">Размещение строки</label><select id="tickerLocation"><option value="outdoor">На улице</option><option value="indoor">В помещении</option></select></div>
@@ -118,21 +118,12 @@ const NOVA_BRAND={"name":"NOVA X DISPLAY","masterBrand":"NOVA X","fontFamily":"A
 NOVA_BRAND.logo=NOVA_BRAND.logoData;
 globalThis.NOVA_BRAND=NOVA_BRAND;
 
-/* V8 source-grounded catalog. Values are literal KZT from user-supplied PDFs.
- * LEDART base catalog: Дилерский прайс Сентябрь 2026 (1).pdf.
- * V8 tiers below: new Оптовый / Дилерский прайс Сентябрь 2026.pdf,
- * both 4 pages with tax-inclusive price-column header. Legacy price is dealer.
- * ULTRA LED: Прайс лист от 19 08.pdf, 11 pages, internal date 24/6/2026.
- * The filename's 19 08 is not silently turned into an issue date.
- * null is unknown, not zero. A missing price never means a free item.
- * Module prices may be shared only for stated technical equivalents. Such a
- * comparison does not certify driver, scan, HUB or electrical compatibility.
- * Different/unstated SMD, refresh, geometry, brand-specific complete packages,
- * PSU form factors, cabinet coolers and stock lengths remain separate entries.
+/* Geometry and catalog keys are independent of the current supplier price lists.
+ * Supplier prices and source pages are applied below. Missing prices require a quote.
  */
 const NOVA_SUPPLIERS = [
- {id:'ledart',name:'LEDART · сентябрь 2026',shortName:'LEDART',document:'Дилерский прайс Сентябрь 2026 (1).pdf',issueDate:null,filenameDate:'Сентябрь 2026',tax:'С НДС по заголовку прайса'},
- {id:'ultra',name:'ULTRA LED · файл «19 08»',shortName:'ULTRA LED',document:'Прайс лист от 19 08.pdf',issueDate:'2026-06-24',filenameDate:'19 08',tax:'НДС отдельно не указан; подтвердите условия поставщика'},
+ {id:'ledart',name:'LEDART · обновление 04.12.2026',shortName:'LEDART',issueDate:null,tax:'С НДС по заголовку прайса'},
+ {id:'ultra',name:'ULTRA LED · обновление 04.12.2026',shortName:'ULTRA LED',document:'ULTRA LED Прайс лист  декабря.pdf',issueDate:'2026-10-22',pages:6,tax:'НДС отдельно не указан',sha256:'79ea9cf904c59511672ada72ee8ee9611acbe939e9493e9760cec71f8c63f46d'},
 ];
 const NOVA_PRODUCTS = [];
 (()=>{
@@ -156,6 +147,7 @@ const NOVA_PRODUCTS = [];
  module('outdoor-p4-smd1921-320x160-3840','outdoor','P4',320,160,80,40,'1921',3840,7300,7400);
  module('outdoor-p3076-ledart-smd1921-320x160-3840','outdoor','P3.076',320,160,104,52,'1921',3840,13200,null);
  module('outdoor-p3-evo-smd1921-192x192-7840','outdoor','P3',192,192,64,64,'1921',7840,null,8000,{note:'В PDF явно написано 7840 Hz, не заменено на 3840/7680.'});
+ module('outdoor-p3-evo-smd1921-192x192-7680','outdoor','P3',192,192,64,64,'1921',7680,null,null,{brandBySupplier:{ultra:'EVO-STAR'}});
  module('outdoor-p25-smd1415-320x160-3840','outdoor','P2.5',320,160,128,64,'1415',3840,19800,18700);
  module('outdoor-p667-evo-smd2727-320x160-3840','outdoor','P6.67',320,160,48,24,'2727',3840,null,6200);
  module('outdoor-p391-evo-smd1921-250x250-3840','outdoor','P3.91',250,250,64,64,'1921',3840,null,9100);
@@ -172,6 +164,7 @@ const NOVA_PRODUCTS = [];
  module('indoor-p25-ledart-smd2121-320x160-3840','indoor','P2.5',320,160,128,64,'2121',3840,7700,null,{availability:'Предзаказ'});
  module('indoor-p25-evo-smdunknown-320x160-3840','indoor','P2.5',320,160,128,64,null,3840,null,7600);
  module('indoor-p25-evo-smdunknown-320x160-scan32-3840','indoor','P2.5',320,160,128,64,null,3840,null,7300,{scan:32});
+ module('indoor-p25-evo-smdunknown-320x160-scan64-3840','indoor','P2.5',320,160,128,64,null,3840,null,null,{scan:64,brandBySupplier:{ultra:'EVO-STAR'}});
  module('indoor-p25-ledart-flex-smd2121-320x160-3840','indoor','P2.5',320,160,128,64,'2121',3840,12100,null,{flexible:true,automatic:false});
  module('indoor-p25-evo-flex-smd2121-320x160-3840','indoor','P2.5',320,160,128,64,'2121',3840,null,10500,{flexible:true,automatic:false});
  module('indoor-p2-ledart-smd1515-320x160-3840','indoor','P2',320,160,160,80,'1515',3840,10200,null);
@@ -250,6 +243,10 @@ const NOVA_PRODUCTS = [];
  for(const [model,price,maxPixels]of [['A3L',32500,650000],['A4L',61600,650000],['A5L',87200,1300000],['A6L',132950,2600000],['A7',635000,5100000],['H6',188200,3900000],['H8',272900,5200000]])add('controller-hd-'+model.toLowerCase()+'-ultra','controller','HD-'+model+' Wi-Fi · ULTRA LED',null,price,{ultraPage:2,brand:'Huidu',mode:'async',wifi:true,maxPixels,matchNote:'A/A-L и различия паспортной нагрузки не объединяются автоматически.'});
  for(const [model,a,b,maxPixels]of [['TB40',96600,92300,1300000],['TB60',242000,232800,2300000],['TB30',null,141000,650000],['TB2',null,64800,650000],['TB50',null,192500,1300000]])add('controller-novastar-'+model.toLowerCase(),'controller','NovaStar '+model,a,b,{ledartPage:3,ultraPage:3,brand:'NovaStar',mode:'async',wifi:true,maxPixels});
 
+ // Listed controller prices are available for manual selection; automatic limits require separate verification.
+ add('controller-hd-e62','controller','HD-E62',null,null,{brand:'Huidu',automatic:false});
+ add('controller-hd-u6a','controller','HD-U6A',null,null,{brand:'Huidu',automatic:false});
+
  // Bare cabinet shells: cooler differences / service / material preserved.
  const cab=(key,label,a,b,mw,mh,material,service,extra={})=>add(key,'cabinet',label,a,b,{ledartPage:3,ultraPage:4,mw,mh,material,service,match:a!==null&&b!==null?'technical-equivalent':'single-source',matchNote:'Корпус без LED-модулей и электроники. Проверьте посадочные отверстия, обслуживание, крепление и комплектацию.',...extra});
  cab('cabinet-aluminium-640-front','Алюминиевый кабинет 640×640 · переднее обслуживание',26800,24000,640,640,'aluminium','front');
@@ -310,190 +307,308 @@ const NOVA_PRODUCTS = [];
 globalThis.NOVA_SUPPLIERS = NOVA_SUPPLIERS;
 globalThis.NOVA_PRODUCTS = NOVA_PRODUCTS;
 
-/* V8: literal wholesale/dealer price tiers from the two newly supplied PDFs.
- * Do not reconstruct wholesale as a percentage of dealer: rounding differs.
- * Price tier eligibility is a USER rule handled by the calculator, not a PDF term.
- * This extension does not change ULTRA prices or conflate different LEDART SKUs.
+/* Current pricing snapshot · 2026-12-04. LEDART PDFs have no printed issue date.
+ * Columns: catalog key and, for each LEDART tier, page, PDF identity, price in KZT.
+ * ULTRA LED columns: catalog key, price in KZT, page, PDF source text.
  */
 const NOVA_LEDART_TIER_DOCUMENTS = {
- wholesale: {document:"Оптовый прайс Сентябрь 2026.pdf",title:'ОПТОВЫЙ ПРАЙС',currency:'KZT',tax:'С НДС по заголовку прайса',pages:4,sha256:'dac82a25a1d23e0bbf8210f9ccd979a64a60ef58a0ddc61f5e9f077f17539aa1'},
- dealer: {document:"Дилерский прайс Сентябрь 2026.pdf",title:'ДИЛЕРСКИЙ ПРАЙС',currency:'KZT',tax:'С НДС по заголовку прайса',pages:4,sha256:'d7428765251a61fd87cb00260777805f74cb5610ae4fb6385adc3b427ae441c0'}
+ wholesale:{document:'Оптовый прайс.pdf',title:'ОПТОВЫЙ ПРАЙС',currency:'KZT',tax:'С НДС по заголовку прайса',pages:4,issueDate:null,sha256:'fa7493493c569ed57ff3f585ea9fe856760cc519e8a2a189eb6b9b2cbd28ec99'},
+ dealer:{document:'Дилерский прайс.pdf',title:'ДИЛЕРСКИЙ ПРАЙС',currency:'KZT',tax:'С НДС по заголовку прайса',pages:4,issueDate:null,sha256:'3820585b0dd4d10fcd9f22bd39d9742011d3bbf1a855d1203e32106001b58adf'}
 };
+const NOVA_LEDART_PRICE_ROWS = [
+ ["outdoor-p8-smd3535-320x160-3840",[1,"p8 RGB SMD3535 3840 гц 320*160 мм 40 шт",7300],[1,"p8 RGB SMD3535 3840 гц 320*160 мм 40 шт",6900]],
+ ["outdoor-p5-smd1921-320x160-3840",[1,"p5 RGB SMD1921 3840 гц 320*160 мм 40 шт",7800],[1,"p5 RGB SMD1921 3840 гц 320*160 мм 40 шт",7300]],
+ ["outdoor-p5-ledart-smd2727-320x160-3840",[1,"p5 RGB SMD2727 3840 гц 320*160 мм 40 шт",9800],[1,"p5 RGB SMD2727 3840 гц 320*160 мм 40 шт",9000]],
+ ["outdoor-p4-smd1921-320x160-3840",[1,"p4 RGB SMD1921 3840 гц 320*160 мм 40 шт",8900],[1,"p4 RGB SMD1921 3840 гц 320*160 мм 40 шт",8100]],
+ ["outdoor-p3076-ledart-smd1921-320x160-3840",[1,"p3,076 RGB SMD1921 3840 гц 320*160 мм 40 шт",14400],[1,"p3,076 RGB SMD1921 3840 гц 320*160 мм 40 шт",13300]],
+ ["outdoor-p25-smd1415-320x160-3840",[1,"p2,5 RGB SMD1415 3840 гц 320*160 мм 40 шт",21700],[1,"p2,5 RGB SMD1415 3840 гц 320*160 мм 40 шт",19900]],
+ ["outdoor-p391-ledart-smd2121-sizeunknown-3840",[1,"p3,91 RGB SMD2121 3840 гц",9800],[1,"p3,91 RGB SMD2121 3840 гц",9100]],
+ ["outdoor-p391-ledart-smd2121-sizeunknown-7680",[1,"p3,91 RGB SMD2121 7680 гц",10300],[1,"p3,91 RGB SMD2121 7680 гц",9600]],
+ ["indoor-p5-ledart-smd2121-320x160-refreshunknown",[1,"p5 RGB-SMD2121 (внутрений ) 320*160мм 40 ШТ",5600],[1,"p5 RGB-SMD2121 (внутрений ) 320*160мм 40 ШТ",5400]],
+ ["indoor-p4-ledart-smd2121-256x256-refreshunknown",[1,"p4 RGB SMD2121 256*256мм 40 шт",5600],[1,"p4 RGB SMD2121 256*256мм 40 шт",5400]],
+ ["indoor-p3076-ledart-smd2121-320x160-refreshunknown",[1,"р3 RGB SMD2121 320*160мм 40 ШТ",6500],[1,"р3 RGB SMD2121 320*160мм 40 ШТ",6200]],
+ ["indoor-p25-ledart-smd2121-320x160-3840",[1,"р2,5 RGB SMD2121 3840Гц (предзаказ) 320*160 мм 40 шт",8500],[1,"р2,5 RGB SMD2121 3840Гц (предзаказ) 320*160 мм 40 шт",7900]],
+ ["indoor-p25-ledart-flex-smd2121-320x160-3840",[1,"р2,5 RGB SMD2121 ГИБКИЙ 3840Гц 320*160 мм 40 шт",13200],[1,"р2,5 RGB SMD2121 ГИБКИЙ 3840Гц 320*160 мм 40 шт",12200]],
+ ["indoor-p2-ledart-smd1515-320x160-3840",[1,"р2 RGB SMD1515 3840 гц 320*160 мм 40 шт",12000],[1,"р2 RGB SMD1515 3840 гц 320*160 мм 40 шт",11100]],
+ ["indoor-p186-ledart-smd1515-sizeunknown-3840",[1,"р1,86 RGB SMD1515 3840Гц (внутренний)",13500],[1,"р1,86 RGB SMD1515 3840Гц (внутренний)",12500]],
+ ["indoor-p153-ledart-smd1212-320x160-3840",[1,"р1,53 RGB SMD1212 3840 гц 320*160 мм 40 шт",20500],[1,"р1,53 RGB SMD1212 3840 гц 320*160 мм 40 шт",18900]],
+ ["indoor-p125-ledart-smd1010-320x160-3840",[1,"p1,25 RGB SMD1010 3840 гц 320*160 мм 40 шт",35900],[1,"p1,25 RGB SMD1010 3840 гц 320*160 мм 40 шт",33200]],
+ ["ticker-ledart-p10-smd-red-bright",[1,"p10- SMD красный супер яркий 320*160 мм, 60 шт",2000],[1,"p10- SMD красный супер яркий 320*160 мм, 60 шт",1600]],
+ ["ticker-ledart-p10-smd-green-bright",[1,"p10- SMD зеленый супер яркий 320*160 мм, 64 шт",2000],[1,"p10- SMD зеленый супер яркий 320*160 мм, 64 шт",1600]],
+ ["ticker-ledart-p10-smd-green-no-flat",[1,"p10- SMD зеленый без шлейфа 320*160 мм, 80 шт",2000],[1,"p10- SMD зеленый без шлейфа 320*160 мм, 80 шт",1600]],
+ ["ticker-ledart-p10-smd-white-bright",[1,"p10- SMD белый супер яркий 320*160 мм, 60 шт",2000],[1,"p10- SMD белый супер яркий 320*160 мм, 60 шт",1600]],
+ ["ticker-ledart-p10-dip-red-no-flat",[1,"p10- DIP красный без шлейфа 320*160 мм 50 или 48шт",2000],[1,"p10- DIP красный без шлейфа 320*160 мм 50 или 48шт",1600]],
+ ["ticker-ledart-p10-dip-green-no-flat",[1,"p10- DIP зеленый без шлейфа 320*160 мм 50 или 48шт",4100],[1,"p10- DIP зеленый без шлейфа 320*160 мм 50 или 48шт",3200]],
+ ["ticker-ledart-p10-dip-white",[1,"p10- DIP белый 320*160 мм 50 или 48шт",3400],[1,"p10- DIP белый 320*160 мм 50 или 48шт",2700]],
+ ["ticker-ledart-p10-dip-blue",[1,"p10- DIP синий 320*160 мм",3000],[1,"p10- DIP синий 320*160 мм",2400]],
+ ["ticker-ledart-p10-dip-dual",[1,"p10 DIP 2 цвета 320*160 мм",6100],[1,"p10 DIP 2 цвета 320*160 мм",4800]],
+ ["ticker-ledart-p10-rgb-smd3535-4s",[1,"p10 RGB4s-SMD3535 320*160 мм 40 шт",6500],[1,"p10 RGB4s-SMD3535 320*160 мм 40 шт",6000]],
+ ["ticker-ledart-p10-rgb-smd3535-2s-1920",[1,"p10 RGB2s-SMD3535 1920Гц 320*160 мм 40 шт",7400],[1,"p10 RGB2s-SMD3535 1920Гц 320*160 мм 40 шт",6900]],
+ ["psu-ledart-rgb-slim-200w",[2,"БП для RGB SLIM 5v-40A-200w",3100],[2,"БП для RGB SLIM 5v-40A-200w",2950]],
+ ["psu-ledart-mono-200w",[2,"БП для монохромного модуля 5v-40A-200w",3200],[2,"БП для монохромного модуля 5v-40A-200w",3100]],
+ ["psu-ledart-rgb-slim-300w",[2,"БП для RGB SLIM 5v-40A-300w",8600],[2,"БП для RGB SLIM 5v-40A-300w",8200]],
+ ["cabinet-aluminium-640-front",[2,"Алюминевый кабинет (перед обслуживаия) 640*640мм",32200],[3,"Алюминевый кабинет (перед обслуживаия) 640*640мм",30500]],
+ ["cabinet-aluminium-640-rear-doors",[3,"Алюминевый кабинет с дверцами 640*640мм",32200],[3,"Алюминевый кабинет с дверцами 640*640мм",30500]],
+ ["cabinet-aluminium-960-rear-cooler",[3,"Алюминевый кабинет с дверцами и куллером 960*960мм",58500],[3,"Алюминевый кабинет с дверцами и куллером 960*960мм",55600]],
+ ["cabinet-iron-960-open",[3,"Открытый железный кабинет 960*960мм",16800],[3,"Открытый железный кабинет 960*960мм",15400]],
+ ["cabinet-iron-960-closed",[3,"Железный кабинет закрытый 960*960мм",31500],[3,"Железный кабинет закрытый 960*960мм",28000]],
+ ["cabinet-aluminium-500x1000-ledart-cables",[3,"Алюминевый кабинет с ютп и питающим кабелем в комплекте 500мм*1000мм",40100],[3,"Алюминевый кабинет с ютп и питающим кабелем в комплекте 500мм*1000мм",38100]],
+ ["profile-aluminium-25x90-5800-reinforced",[2,"Алюминиевый профиль усилинный 25*90*5800",10600],[2,"Алюминиевый профиль усилинный 25*90*5800",10100]],
+ ["profile-aluminium-35x90-6000",[2,"Алюминиевый профиль 35*90*6000",7200],[2,"Алюминиевый профиль 35*90*6000",6900]],
+ ["profile-aluminium-45x90-6000",[2,"Алюминиевый профиль 45*90*6000",9000],[2,"Алюминиевый профиль 45*90*6000",8500]],
+ ["profile-aluminium-55x15-6000",[2,"Алюминиевый профиль тонкий 55*15*6000",9000],[2,"Алюминиевый профиль тонкий 55*15*6000",8500]],
+ ["profile-aluminium-110x30-6000",[2,"Алюминиевый двухсторонний профиль 110*30*6000",13200],[2,"Алюминиевый двухсторонний профиль 110*30*6000",12400]],
+ ["profile-aluminium-50x100-6000",[2,"Алюминиевый профиль 50*100*6000",11400],[2,"Алюминиевый профиль 50*100*6000",10800]],
+ ["profile-iron-5011-3000",[2,"Железный профиль 3м - 5011",3200],[2,"Железный профиль 3м - 5011",2800]],
+ ["corner-ledart-25x90",[2,"Уголки услилинные 25*90",200],[2,"Уголки услилинные 25*90",200]],
+ ["corner-ledart-35x90",[2,"Уголки 35*90",200],[2,"Уголки 35*90",200]],
+ ["corner-ledart-45x90",[2,"Уголки 45*90",200],[2,"Уголки 45*90",200]],
+ ["corner-ledart-55x15",[2,"Уголки 55*15",200],[2,"Уголки 55*15",200]],
+ ["magnet-m3-1317-pack500",[2,"Магниты М3 упаковка 500шт 1317",14400],[2,"Магниты М3 упаковка 500шт 1317",13700]],
+ ["magnet-m4-1317-pack500",[2,"Магниты М4 упаковка 500шт 1317",14400],[2,"Магниты М4 упаковка 500шт 1317",13700]],
+ ["magnet-m4-1313-pack500",[2,"Магниты М4 упаковка 500шт 1313",14400],[2,"Магниты М4 упаковка 500шт 1313",13700]],
+ ["magnet-m4-1408s-pack500",[2,"Магниты М4 упаковка 500шт 1408S",20900],[2,"Магниты М4 упаковка 500шт 1408S",19800]],
+ ["magnet-m4-1413s-pack500",[2,"Магниты М4 упаковка 500шт 1413S",20900],[2,"Магниты М4 упаковка 500шт 1413S",19800]],
+ ["magnet-m4-1417s-pack500",[2,"Магниты М4 упаковка 500шт 1417S",20900],[2,"Магниты М4 упаковка 500шт 1417S",19800]],
+ ["panel-absen-p186-320x480",[1,"р1,86 RGB SMD1515 3840Гц (ABSEN) - в кабинете 320*480",60800],[1,"р1,86 RGB SMD1515 3840Гц (ABSEN) - в кабинете 320*480",56100]],
+ ["panel-ledtao-pro-p25-320x360",[1,"р2,5 RGB SMD1515 3840Гц (LEDTAO PRO) - в кабинете 320*360",30400],[null,null,null]],
+ ["panel-ledtao-pro-p186-320x360",[1,"р1,86 RGB SMD1515 3840Гц (LEDTAO PRO) - в кабинете 320*360",42400],[1,"р1,86 RGB SMD1515 3840Гц (LEDTAO PRO) - в кабинете 320*360",39100]],
+ ["panel-absen-p153-640x480",[null,null,null],[1,"р1,53 RGB SMD1515 3840Гц (ABSEN) - в кабинете 640*480 кабинет+ принимающая карта + бп+ магниты",660700]],
+ ["panel-klcob-p12-600x337p5",[1,"KLCOB (ABSEN) p1,2 3840 гц 600мм×337.5мм",1259900],[1,"KLCOB (ABSEN) p1,2 3840 гц 600мм×337.5мм",1190000]],
+ ["rental-ledart-p391-smd2121-3840-package",[1,"p3,91 RGB SMD2121 3840 гц кейс+кабинет+коннектор питающие и сигнальные",283700],[1,"p3,91 RGB SMD2121 3840 гц кейс+кабинет+коннектор питающие и сигнальные",265000]],
+ ["controller-hd-a3",[3,"HD-A3+ wifi offline 1024*512, 2048*256, 3840*128, 256*2048",43600],[3,"HD-A3+ wifi offline 1024*512, 2048*256, 3840*128, 256*2048",40000]],
+ ["controller-hd-a4",[3,"HD-A4 + wi-fi offline и online 1280*512, 2048*256, 3840*128, 256*2048",108600],[3,"HD-A4 + wi-fi offline и online 1280*512, 2048*256, 3840*128, 256*2048",97000]],
+ ["controller-hd-a5",[3,"HD-A5 + wi-fi offline и online 1280*1024, 2048*256, 3840*128, 256*2048",98600],[3,"HD-A5 + wi-fi offline и online 1280*1024, 2048*256, 3840*128, 256*2048",91000]],
+ ["controller-hd-a6",[3,"HD-A6 + wi-fi offline и online 2048*1024, 2048*256, 3840*128, 256*2048",153100],[3,"HD-A6 + wi-fi offline и online 2048*1024, 2048*256, 3840*128, 256*2048",141000]],
+ ["controller-hd-a7",[3,"HD-A7 + wi-fi offline и online 5,2 млн -Асинхронный/ 5,2млн синхронный",595600],[3,"HD-A7 + wi-fi offline и online 5,2 млн -Асинхронный/ 5,2млн синхронный",550000]],
+ ["controller-hd-a8",[3,"HD-A8 + wi-fi offline и online 8,3 млн -Асинхронный/10.4млн синхронный",856100],[3,"HD-A8 + wi-fi offline и online 8,3 млн -Асинхронный/10.4млн синхронный",790000]],
+ ["controller-novastar-tb40",[3,"Отправляющая карта Novastar ТВ40 -wi-fi offline и online 1,3 млн пикселей (4096*1920)",105200],[3,"Отправляющая карта Novastar ТВ40 -wi-fi offline и online 1,3 млн пикселей (4096*1920)",97000]],
+ ["controller-novastar-tb60",[3,"Отправляющая карта Novastar ТВ60 wi-fi offline и online 2,3 млн пикселей",263500],[3,"Отправляющая карта Novastar ТВ60 wi-fi offline и online 2,3 млн пикселей",243000]],
+ ["card-hd-r708",[3,"Принимающая карта HD-R708",6100],[3,"Принимающая карта HD-R708",5500]],
+ ["card-hd-r712",[3,"Принимающая карта HD-R712",6200],[3,"Принимающая карта HD-R712",5900]],
+ ["card-hd-r716",[3,"Принимающая карта HD-R716",7300],[3,"Принимающая карта HD-R716",6800]],
+ ["card-hd-r512",[3,"Принимающая карта HD-R512",6100],[3,"Принимающая карта HD-R512",5600]],
+ ["card-hd-r516",[3,"Принимающая карта HD-R516",7300],[3,"Принимающая карта HD-R516",6700]],
+ ["card-hd-r732",[3,"Принимающая карта HD-R732",8900],[3,"Принимающая карта HD-R732",8200]],
+ ["card-novastar-dh7508",[3,"Принимающая карта NOVASTAR DH7508",7800],[3,"Принимающая карта NOVASTAR DH7508",7200]],
+ ["card-novastar-dh7512-s",[3,"Принимающая карта NOVASTAR DH7512-S",8900],[3,"Принимающая карта NOVASTAR DH7512-S",8200]],
+ ["card-novastar-dh7516",[3,"Принимающая карта NOVASTAR DH7516",10100],[3,"Принимающая карта NOVASTAR DH7516",9300]],
+ ["card-ledtao-r508",[3,"Принимающая карта LEDTAO - R508",5500],[3,"Принимающая карта LEDTAO - R508",5100]],
+ ["card-ledtao-r512",[3,"Принимающая карта LEDTAO - R512",5800],[3,"Принимающая карта LEDTAO - R512",5300]],
+ ["card-ledtao-r516",[3,"Принимающая карта LEDTAO - R516",7000],[3,"Принимающая карта LEDTAO - R516",6400]],
+ ["controller-hd-vp210h",[3,"Видеопроцессор HD-VP210H 1,3 млн пикселей",51700],[3,"Видеопроцессор HD-VP210H 1,3 млн пикселей",49000]],
+ ["controller-hd-vp210s",[3,"Видеопроцессор HD-VP210S 1,3 млн пикселей",42800],[3,"Видеопроцессор HD-VP210S 1,3 млн пикселей",40500]],
+ ["controller-hd-vp210c",[3,"Видеопроцессор HD-VP210C 1,3 млн пикселей",42800],[3,"Видеопроцессор HD-VP210C 1,3 млн пикселей",40500]],
+ ["controller-hd-vp410c",[3,"Видеопроцессор HD-VP410с 2,6 млн пикселей",80100],[3,"Видеопроцессор HD-VP410с 2,6 млн пикселей",75900]],
+ ["controller-hd-vp410h",[3,"Видеопроцессор HD-VP410H 2,6 млн пикселей",80100],[3,"Видеопроцессор HD-VP410H 2,6 млн пикселей",75900]],
+ ["controller-hd-vp410s",[3,"Видеопроцессор HD-VP410S 2,6 млн пикселей",75500],[3,"Видеопроцессор HD-VP410S 2,6 млн пикселей",71600]],
+ ["controller-hd-vp620",[3,"Видеопроцессор HD-VP620 3,9 млн пикселей",167600],[3,"Видеопроцессор HD-VP620 3,9 млн пикселей",153700]],
+ ["controller-hd-vp620a",[3,"Видеопроцессор HD-VP620А 3,9 млн пикселей",174100],[3,"Видеопроцессор HD-VP620А 3,9 млн пикселей",165500]],
+ ["controller-hd-vp820",[3,"Видеопроцессор HD-VP820 5,2 млн пикселей",236700],[3,"Видеопроцессор HD-VP820 5,2 млн пикселей",225000]],
+ ["controller-hd-vp820a",[3,"Видеопроцессор HD-VP820А 5,2 млн пикселей",189900],[3,"Видеопроцессор HD-VP820А 5,2 млн пикселей",169100]],
+ ["controller-hd-vp1240a",[3,"Видеопроцессор HD-VP1240A c wifi 7,8 млн пикселей",372200],[3,"Видеопроцессор HD-VP1240A c wifi 7,8 млн пикселей",353000]],
+ ["controller-hd-vp1640a",[3,"Видеопроцессор HD-VP1640A с wifi 10,4 млн пикселей",437200],[3,"Видеопроцессор HD-VP1640A с wifi 10,4 млн пикселей",415000]],
+ ["controller-hd-vp1620s",[3,"Видеопроцессор HD-VP1620S 10,4 млн пикселей",343500],[3,"Видеопроцессор HD-VP1620S 10,4 млн пикселей",326000]],
+ ["controller-hd-8000m-32",[3,"Видеопроцессор HD-8000M-32, 24В 17,6млн пикселей",1603600],[3,"Видеопроцессор HD-8000M-32, 24В 17,6млн пикселей",1520000]],
+ ["controller-ledtao-1102",[3,"Видеопроцессор LEDTAO-1102 1,3 млн пикселей",41600],[3,"Видеопроцессор LEDTAO-1102 1,3 млн пикселей",38500]],
+ ["controller-ledtao-1105p",[3,"Видеопроцессор LEDTAO-1105P 3,25 млн пикселей",74500],[4,"Видеопроцессор LEDTAO-1105P 3,25 млн пикселей",69000]],
+ ["controller-ledtao-1306",[4,"Видеопроцессор LEDTAO-1306 3,9 млн пикселей",166200],[4,"Видеопроцессор LEDTAO-1306 3,9 млн пикселей",153500]],
+ ["controller-ledtao-1308",[4,"Видеопроцессор LEDTAO-1308 5,2 млн пикселей",255500],[4,"Видеопроцессор LEDTAO-1308 5,2 млн пикселей",236000]],
+ ["controller-ledtao-1310",[4,"Видеопроцессор LEDTAO-1310 6,5 млн пикселей",286300],[4,"Видеопроцессор LEDTAO-1310 6,5 млн пикселей",264000]],
+ ["controller-ledtao-2620",[4,"Видеопроцессор LEDTAO-2620 13 млн пикселей",484400],[4,"Видеопроцессор LEDTAO-2620 13 млн пикселей",447000]],
+ ["controller-ledtao-2620p",[4,"Видеопроцессор LEDTAO-2620Р 13 млн пикселей",721600],[4,"Видеопроцессор LEDTAO-2620Р 13 млн пикселей",666000]],
+ ["controller-ledtao-pro-200p",[4,"Видеопроцессор LedTAO PRO -200P 3 млн пикселей",149000],[4,"Видеопроцессор LedTAO PRO -200P 3 млн пикселей",138400]],
+ ["controller-ledtao-pro-600f",[4,"Видеопроцессор LedTAO PRO 600F 8,3 млн пикселей",572700],[4,"Видеопроцессор LedTAO PRO 600F 8,3 млн пикселей",529000]],
+ ["controller-novastar-v760",[3,"Видеопроцессор Novastar V760 1,3 млн пикселей",68800],[3,"Видеопроцессор Novastar V760 1,3 млн пикселей",63500]],
+ ["controller-novastar-v960",[3,"Видеопроцессор Novastar V960 2,6 млн пикселей",119100],[3,"Видеопроцессор Novastar V960 2,6 млн пикселей",110000]],
+ ["controller-novastar-v1060",[3,"Видеопроцессор Novastar V1060 3,9 млн пикселей",282600],[3,"Видеопроцессор Novastar V1060 3,9 млн пикселей",261000]],
+ ["controller-novastar-v6",[3,"Видеопроцессор Novastar V6 3,9 млн пикселей",282600],[3,"Видеопроцессор Novastar V6 3,9 млн пикселей",261000]],
+ ["controller-novastar-v1160",[3,"Видеопроцессор Novastar V1160 6.5 млн пикселей",434000],[3,"Видеопроцессор Novastar V1160 6.5 млн пикселей",400000]],
+ ["controller-novastar-v10",[3,"Видеопроцессор Novastar V10 6.5 млн пикселей",434000],[3,"Видеопроцессор Novastar V10 6.5 млн пикселей",400000]],
+ ["controller-novastar-v1260",[3,"Видеопроцессор Novastar V1260 10,4 млн пикселей",1008000],[3,"Видеопроцессор Novastar V1260 10,4 млн пикселей",930000]],
+ ["controller-novastar-v16",[3,"Видеопроцессор Novastar V16 10,4 млн пикселей",1008000],[3,"Видеопроцессор Novastar V16 10,4 млн пикселей",930000]],
+ ["controller-hd-w3a",[1,"HD-W3A для монохромных (без USB) 512*48 100 шт",1200],[1,"HD-W3A для монохромных (без USB) 512*48 100 шт",1200]],
+ ["controller-hd-w4a",[1,"HD-W4A для монохромных (без USB) 768×64, 1024×48, 1536×32",1900],[1,"HD-W4A для монохромных (без USB) 768×64, 1024×48, 1536×32",1800]],
+ ["controller-hd-w02",[1,"HD-W02 для монохромных 512*32 80шт",2400],[1,"HD-W02 для монохромных 512*32 80шт",2300]],
+ ["controller-hd-w03",[1,"HD-W03 для монохромных 1024*48 60шт",3500],[1,"HD-W03 для монохромных 1024*48 60шт",3400]],
+ ["controller-hd-w04",[1,"HD-W04 для монохромных 768*64 60шт",2200],[1,"HD-W04 для монохромных 768*64 60шт",2100]],
+ ["controller-hd-w60",[1,"HD-W60 для монохромных 1024*32 60 шт",3900],[1,"HD-W60 для монохромных 1024*32 60 шт",3700]],
+ ["controller-hd-wf2",[1,"HD -WF2 для RGB бег/стр, 8Мбайт памяти 1280*32, 768*64, 384*128",3400],[1,"HD -WF2 для RGB бег/стр, 8Мбайт памяти 1280*32, 768*64, 384*128",3200]],
+ ["controller-hd-wf4",[1,"HD -WF4 для RGB бег/стр 8Мбайт памяти 768*128",4600],[1,"HD -WF4 для RGB бег/стр 8Мбайт памяти 768*128",4500]],
+ ["controller-hd-w62",[1,"HD-W62 для монохромных 1024*64, 2048*32",6500],[1,"HD-W62 для монохромных 1024*64, 2048*32",6200]],
+ ["controller-hd-w63",[1,"HD-W63 для монохромных 1024*128, 2048*32",9800],[1,"HD-W63 для монохромных 1024*128, 2048*32",9400]],
+ ["controller-hd-w64",[1,"HD-W 64 для монохромных 1024*256, 3072*64",13100],[1,"HD-W 64 для монохромных 1024*256, 3072*64",12700]],
+ ["controller-hd-w6b",[1,"HD-W6B для монохромных",2400],[1,"HD-W6B для монохромных",2300]],
+ ["controller-hd-w66",[1,"HD-W 66 для монохромных 2048*512, 8192*128",23600],[2,"HD-W 66 для монохромных 2048*512, 8192*128",19800]],
+ ["controller-hd-d15",[2,"HD-D15 512*48, 384*64, 192*128",24800],[2,"HD-D15 512*48, 384*64, 192*128",23500]],
+ ["controller-hd-d16",[2,"HD-D16 640*64, 320*128",26000],[2,"HD-D16 640*64, 320*128",24700]],
+ ["controller-hd-c16l",[2,"HD-C16L +wi-fi 384*320, 1024*120, 240*512",40900],[2,"HD-C16L +wi-fi 384*320, 1024*120, 240*512",38900]],
+ ["cable-flat16p-1600",[2,"Шлейф - 1,6м",300],[2,"Шлейф - 1,6м",300]],
+ ["cable-flat16p-1500",[2,"Шлейф - 1,5м",300],[2,"Шлейф - 1,5м",300]],
+ ["cable-flat16p-1400",[2,"Шлейф - 1,4м",300],[2,"Шлейф - 1,4м",300]],
+ ["cable-flat16p-1200",[2,"Шлейф - 1.2м",300],[2,"Шлейф - 1.2м",250]],
+ ["cable-flat16p-1000",[2,"Шлейф - 1.0 м",200],[2,"Шлейф - 1.0 м",200]],
+ ["cable-flat16p-800",[2,"Шлейф - 0.8 м -",200],[2,"Шлейф - 0.8 м -",200]],
+ ["cable-flat16p-600",[2,"Шлейф - 0.6м",150],[2,"Шлейф - 0.6м",130]],
+ ["cable-flat16p-400",[2,"Шлейф - 0.4 м",150],[2,"Шлейф - 0.4 м",130]],
+ ["cable-flat16p-200",[2,"Шлейф - 0,2 м",150],[2,"Шлейф - 0,2 м",130]],
+ ["cable-flat16p-roll200000",[2,"16P шлейф рулон 200м",15900],[2,"16P шлейф рулон 200м",15100]],
+ ["cable-flat16p-roll76000",[2,"16P шлейф рулон 76 м",5200],[2,"16P шлейф рулон 76 м",4800]],
+ ["cable-network-1100",[2,"UTP кабель 1.1 метр",500],[2,"UTP кабель 1.1 метр",400]],
+ ["cable-network-1000",[2,"UTP кабель 1 метр",500],[2,"UTP кабель 1 метр",400]],
+ ["cable-network-800",[2,"UTP кабель 0.8 метр",400],[2,"UTP кабель 0.8 метр",400]],
+ ["cable-network-600",[2,"UTP кабель 0.6 метр",400],[2,"UTP кабель 0.6 метр",400]],
+ ["cable-network-300",[2,"UTP кабель 0.3 метр",200],[2,"UTP кабель 0.3 метр",200]]
+];
+const NOVA_ULTRA_PRICE_ROWS = [
+ ["outdoor-p8-smd3535-320x160-3840",6500,1,"P8室外 уличный.RGB SMD EVO-STAR 3535 · 6 500,00 ₸"],
+ ["outdoor-p5-smd1921-320x160-3840",6900,1,"P5 уличный.пол. RGB SMD EVO-STAR 1921 · 6 900,00 ₸"],
+ ["outdoor-p4-smd1921-320x160-3840",7400,1,"P4室外 уличный.RGB SMD EVO-STAR 1921 · 7 400,00 ₸"],
+ ["outdoor-p3-evo-smd1921-192x192-7680",7400,1,"P3室外 уличный.RGB.SMD EVO-STAR1921 · 7 400,00 ₸"],
+ ["outdoor-p25-smd1415-320x160-3840",18700,1,"P2.5室外 уличный.RGB.SMD EVO-STAR 1415 · 18 700,00 ₸"],
+ ["outdoor-p667-evo-smd2727-320x160-3840",6200,1,"P6.67室外 уличный.RGB SMD EVO-STAR 2727 · 6 200,00 ₸"],
+ ["outdoor-p391-evo-smd1921-250x250-3840",9000,1,"P3.91室外 уличный.RGB.SMD EVO-STAR1921 · 9 000,00 ₸"],
+ ["indoor-p4-evo-smdunknown-256x256-3840",4500,1,"P4интерьерный.RGB.- EVO-STAR 室内全彩 · 4 500,00 ₸"],
+ ["indoor-p4-evo-smdunknown-256x256-1920",4200,1,"P4интерьерный.RGB.- EVO-STAR 室内全彩 · 4 200,00 ₸"],
+ ["indoor-p3076-evo-smdunknown-320x160-3840",6800,1,"室P3内.0全76彩 и нтерьерный.RGB.- EVO-STAR 室内全彩 · 6 800,00 ₸"],
+ ["indoor-p25-evo-smdunknown-320x160-scan64-3840",7300,1,"P2.5интерьерный.RGB.- EVO-STAR 1/64 CKAH · 7 300,00 ₸"],
+ ["indoor-p25-evo-flex-smd2121-320x160-3840",10500,1,"P2.5室内软模组 Гибкий интерьерны й.RGB.SMD EVO-STAR 2121 · 10 500,00 ₸"],
+ ["indoor-p2-evo-smdunknown-320x160-3840",9700,1,"P2интерьерный пол.RGB.- EVO-STAR 室内全彩室内全彩 · 9 700,00 ₸"],
+ ["indoor-p186-evo-smd1515-320x160-3840",11000,1,"P1.86интерьерный.RGB.- EVO-STAR1515 室内全 · 11 000,00 ₸"],
+ ["indoor-p153-evo-smdunknown-320x160-3840",16000,1,"P1.53интерьерный.RGB.- EVO-STAR 室内全彩 · 16 000,00 ₸"],
+ ["indoor-p125-evo-gob-smdunknown-320x160-3840",33000,1,"P1.25интерьерный.RGB.- GOB 室内全彩 -EVO-STAR · 33 000,00 ₸"],
+ ["ticker-ultra-p10-dip-green",2370,1,"P10 уличный-P10DIP室外单绿 Meiyad · 2 370,00 ₸"],
+ ["ticker-ultra-p10-dip-red",2050,1,"P10 уличный-P10DIP室外单红 Meiyad · 2 050,00 ₸"],
+ ["ticker-ultra-p10-dip-white",2370,1,"P10 уличный-P10DIP室外单白 Meiyad · 2 370,00 ₸"],
+ ["ticker-ultra-p10-smd-red",1400,1,"P10 уличный-P10SMD P10室外单红 · 1 400,00 ₸"],
+ ["ticker-ultra-p10-smd-green",1600,1,"P10 уличный-P10SMD P10室外单绿 Meiyad · 1 600,00 ₸"],
+ ["ticker-ultra-p10-smd-white",1600,1,"P10 уличный белый -P10SMD P10室外单白 · 1 600,00 ₸"],
+ ["psu-ultra-ma200sh5s",2800,1,"БП -MA200SH5S-5v-40A-200w · 2 800,00 ₸"],
+ ["psu-ultra-ma300sh5s",5630,1,"БП -MA300SH5S 5v-60A-300w · 5 630,00 ₸"],
+ ["psu-ultra-ma300sh5f",5850,1,"БП -MA300SH5F 5v-60A-300w · 5 850,00 ₸"],
+ ["controller-hd-d16",20700,1,"Отправляющая карта HD-D16 для RGB offline и online · 20 700,00 ₸"],
+ ["controller-hd-c08l",28800,1,"Отправляющая картаHD-C08L offline и online · 28 800,00 ₸"],
+ ["controller-hd-c16l",35600,1,"Отправляющая картаHD-C16L +wi-fi offline и online · 35 600,00 ₸"],
+ ["controller-hd-w4a",1400,1,"HD-W4A wifi +12hub для монохромных · 1 400,00 ₸"],
+ ["controller-hd-w2",800,2,"HD-W2 · 800,00 ₸"],
+ ["controller-hd-wf2",2160,2,"HD -WF2 wifi для RGB бег/стр, 8Мбайт памяти · 2 160,00 ₸"],
+ ["controller-hd-wf4",3880,2,"HD -WF4 wifi для RGB бег/стр 8Мбайт памяти · 3 880,00 ₸"],
+ ["controller-hd-w60",2770,2,"HD-W60wifi для монохромных · 2 770,00 ₸"],
+ ["controller-hd-w62",3990,2,"HD-W62wifi для монохромных · 3 990,00 ₸"],
+ ["controller-hd-w63",6200,2,"HD-W63wifi для монохромных · 6 200,00 ₸"],
+ ["controller-hd-w64",13290,2,"HD-W 64wifi для монохромных · 13 290,00 ₸"],
+ ["controller-hd-w66",23590,2,"HD-W66wifi · 23 590,00 ₸"],
+ ["controller-hd-e62",7500,2,"HD-E62 для монохромных（Сетевой порт ）网口 · 7 500,00 ₸"],
+ ["controller-hd-u6a",1200,2,"HD-U6A -USB-порт · 1 200,00 ₸"],
+ ["cabinet-iron-960-open",16000,3,"Простой железный кабинет без двери 960*960мм · 16 000,00 ₸"],
+ ["cabinet-aluminium-640-rear-doors",25500,4,"Алюминевый кабинет с дверцами 640*640мм · 25 500,00 ₸"],
+ ["cabinet-aluminium-960-rear-doors",57000,4,"Алюминевый кабинет с дверцами 960*960мм · 57 000,00 ₸"],
+ ["cabinet-aluminium-960-pure",48000,4,"Алюминевый кабинет Корпус из чистого алюминия 960*960мм · 48 000,00 ₸"],
+ ["cabinet-iron-960-closed",30000,4,"Железный кабинет с дверцами 960*960мм · 30 000,00 ₸"],
+ ["cabinet-aluminium-500x500-ultra",21300,4,"Аренда -Алюминевый Кабинет 500х500 · 21 300,00 ₸"],
+ ["cabinet-aluminium-500x1000-ultra",30500,4,"Аренда -Алюминевый Кабинет 500х1000 · 30 500,00 ₸"],
+ ["cabinet-aluminium-640-front",24000,4,"Алюминевый Кабинет с передним обслужи ванием для внутренних модулей 640*640мм Материал: Алюминий Вес: 5,16 кг (Модули 320x160мм Интерьер) Крепление на магнитах. · 24 000,00 ₸"],
+ ["cabinet-aluminium-640x480-front",19000,4,"Алюминевый Кабинет с передним обслужи ванием для внутренних модулей 640*480мм Вес 3,240 кг Материал: Алюминий Фронтальное обсуживание Универсальное крепление. · 19 000,00 ₸"],
+ ["profile-aluminium-ultra-2590-lengthunknown",8800,4,"Алюминиевый профиль2590 · 8 800,00 ₸"],
+ ["corner-ultra-2590f3-black",160,5,"Уголок -2590F3黑色Чёрный · 160,00 ₸"],
+ ["profile-galvanized-20x40x1-6000",4500,5,"方通оцинкованный профиль-20*40*1.0mm по 6метро · 4 500,00 ₸"],
+ ["magnet-m4-1208-pack500",10000,5,"Магниты-M4/1208 упаковка 500шт · 10 000,00 ₸"],
+ ["magnet-m4-1417-pack500",12500,5,"Магниты - M4/1417 упаковка 500шт · 12 500,00 ₸"],
+ ["magnet-m3-1317-pack500",12500,5,"Магниты - M3/1317 упаковка 500шт · 12 500,00 ₸"],
+ ["magnet-m4-1317-pack500",12500,5,"Магниты - M4/1317 упаковка 500шт · 12 500,00 ₸"],
+ ["cable-flat16p-roll76000",5000,5,"бухта шлейфов по 76 м排线卷 · 5 000,00 ₸"],
+ ["cable-network-ultra-roll300000-6e",30000,5,"网线бухта сетевого кабеля 300M-6E · 30 000,00 ₸"],
+ ["card-hd-r708",5000,1,"HD-R708 · 5 000,00 ₸"],
+ ["card-hd-r712",5500,1,"HD-R712 · 5 500,00 ₸"],
+ ["card-hd-r716",6500,1,"HD-R716 · 6 500,00 ₸"],
+ ["card-hd-r732",7700,1,"HD-R732 · 7 700,00 ₸"],
+ ["controller-hd-t08",179300,2,"ВидеопроцессорHD-T08 · 179 300,00 ₸"],
+ ["controller-hd-vp3060",1209250,2,"ВидеопроцессорVP3060 · 1 209 250,00 ₸"],
+ ["controller-hd-vp2060",708350,2,"Видеопроцессор VP2060 · 708 350,00 ₸"],
+ ["controller-hd-vp1620s",332470,2,"Видеопроцессор VP1620S · 332 470,00 ₸"],
+ ["controller-hd-vp1220s",292160,2,"Видеопроцессор VP1220S · 292 160,00 ₸"],
+ ["controller-hd-vp1240a",403000,2,"Видеопроцессор VP1240A · 403 000,00 ₸"],
+ ["controller-hd-vp820a",249830,2,"Видеопроцессор VP820A · 249 830,00 ₸"],
+ ["controller-hd-vp620a",169300,2,"Видеопроцессор VP620A · 169 300,00 ₸"],
+ ["controller-hd-vp410h",80530,2,"Видеопроцессор VP410H · 80 530,00 ₸"],
+ ["controller-hd-v410s",66420,2,"Видеопроцессор V410S · 66 420,00 ₸"],
+ ["controller-hd-vp210s",41220,2,"Видеопроцессор VP210S · 41 220,00 ₸"],
+ ["controller-hd-vp210h",50230,2,"Видеопроцессор VP210H · 50 230,00 ₸"],
+ ["controller-hd-a3l-ultra",36800,2,"Медиаплеер HD-A3L+ wifi offline · 36 800,00 ₸"],
+ ["controller-hd-a4l-ultra",61600,2,"Медиаплеер HD-A4L + wi-fi offline и online · 61 600,00 ₸"],
+ ["controller-hd-a5l-ultra",87200,2,"Медиаплеер HD-A5L + wi-fi offline и online · 87 200,00 ₸"],
+ ["controller-hd-a6l-ultra",132950,2,"Медиаплеер HD-A6L + wi-fi offline и online · 132 950,00 ₸"],
+ ["controller-hd-a7-ultra",635000,2,"Медиаплеер HD-A7 + wi-fi offline и online · 635 000,00 ₸"],
+ ["controller-hd-h6-ultra",188200,2,"Медиаплеер HD-H6 + wi-fi offline и online · 188 200,00 ₸"],
+ ["controller-hd-h8-ultra",272900,2,"Медиаплеер HD-H8 ++ wi-fi offline и online · 272 900,00 ₸"],
+ ["controller-novastar-vc2",64000,2,"Контроллер NovaStar VC2 · 64 000,00 ₸"],
+ ["controller-novastar-vc4",108000,2,"Контроллер NovaStar VC4 · 108 000,00 ₸"],
+ ["controller-novastar-vc6",265500,2,"Контроллер NovaStarVC6 · 265 500,00 ₸"],
+ ["controller-novastar-vc10",537000,3,"Контроллер NovaStar VC10 · 537 000,00 ₸"],
+ ["controller-novastar-vc16",1073800,3,"Контроллер NovaStarVC16 · 1 073 800,00 ₸"],
+ ["controller-novastar-vc24",1410000,3,"NovaStarVC24 · 1 410 000,00 ₸"],
+ ["controller-novastar-tb2",64800,3,"NOVA-TAURUS TB 2 · 64 800,00 ₸"],
+ ["controller-novastar-tb30",141000,3,"NOVA-TAURUS TB 30 · 141 000,00 ₸"],
+ ["controller-novastar-tb40",99500,3,"NOVA-TAURUS TB 40 · 99 500,00 ₸"],
+ ["controller-novastar-tb50",192500,3,"NOVA-TAURUS TB 50 · 192 500,00 ₸"],
+ ["controller-novastar-tb60",232800,3,"NOVA-TAURUS TB 60 · 232 800,00 ₸"],
+ ["controller-novastar-v760",62400,3,"2-в-1 контроллер- NovaStar V760 · 62 400,00 ₸"],
+ ["controller-novastar-v960",106700,3,"2-в-1 контроллер NovaStar V960 · 106 700,00 ₸"],
+ ["card-novastar-dh7508-s",6500,3,"NOVA STAR MRV-DH7508-S 接收卡 · 6 500,00 ₸"],
+ ["card-novastar-dh7512-s",7500,3,"Принимающая карта NOVA STAR MRV-DH7512-S接收卡 · 7 500,00 ₸"],
+ ["card-novastar-dh7516-s",8500,3,"NOVA STAR MRV-DH7516-S接收卡 · 8 500,00 ₸"],
+ ["cable-flat16p-400",50,5,"16P шлейф 40cm · 50,00 ₸"],
+ ["cable-flat16p-500",60,5,"16P шлейф 50cm · 60,00 ₸"],
+ ["cable-flat16p-600",80,5,"16P шлейф 60cm · 80,00 ₸"],
+ ["cable-flat16p-700",90,5,"16P шлейф 70cm · 90,00 ₸"],
+ ["cable-flat16p-900",110,5,"16P шлейф 90cm · 110,00 ₸"],
+ ["cable-flat16p-1000",120,5,"16P шлейф 100cm · 120,00 ₸"],
+ ["cable-flat16p-1200",140,5,"16P шлейф 120cm · 140,00 ₸"],
+ ["cable-network-500",300,5,"网线Сетевой кабель для дисплеев 50cm · 300,00 ₸"],
+ ["cable-network-700",400,5,"网线Сетевой кабель для дисплеев 70cm · 400,00 ₸"],
+ ["cable-network-1000",500,5,"网线Сетевой кабель для дисплеев 100cm · 500,00 ₸"],
+ ["cable-network-1200",600,5,"网线Сетевой кабель для дисплеев 120cm · 600,00 ₸"],
+ ["cable-network-1500",800,5,"网线Сетевой кабель для дисплеев 150cm · 800,00 ₸"],
+ ["cable-power-3core-2p5-450",450,5,"定制三芯线Трехжильный кабель питания 45cm--Кабель сечением 2.5 мм² · 450,00 ₸"],
+ ["cable-power-3core-2p5-600",600,5,"定制三芯线Трехжильный кабель питания60cm--Кабель сечением 2.5 мм² · 600,00 ₸"],
+ ["cable-power-3core-2p5-800",800,5,"定制三芯线Трехжильный кабель питания 80cm--Кабель сечением 2.5 мм² · 800,00 ₸"],
+ ["cable-power-3core-2p5-1000",1000,5,"定制三芯线Трехжильный кабель питания100cm--Кабель сечением 2.5 мм² · 1 000,00 ₸"],
+ ["cable-power-3core-2p5-1200",1200,5,"定制三芯线Трехжильный кабель питания120cm--Кабель сечением 2.5 мм² · 1 200,00 ₸"]
+];
 (()=>{
- // Columns: exact catalog key, wholesale, dealer, PDF pages (one-based),
- // literal identity cells, literal wholesale price cell, literal dealer cell.
- const rows = [
-  ["outdoor-p8-smd3535-320x160-3840",7600,6900,1,1,"p8 RGB SMD3535 3840 гц 320*160 мм 40 шт","7 600","6 900"],
-  ["outdoor-p5-smd1921-320x160-3840",7900,7200,1,1,"p5 RGB SMD1921 3840 гц 320*160 мм 40 шт","7 900","7 200"],
-  ["outdoor-p5-ledart-smd2727-320x160-3840",9300,8500,1,1,"p5 RGB SMD2727 3840 гц 320*160 мм 40 шт","9 300","8 500"],
-  ["outdoor-p4-smd1921-320x160-3840",8000,7300,1,1,"p4 RGB SMD1921 3840 гц 320*160 мм 40 шт","8 000","7 300"],
-  ["outdoor-p3076-ledart-smd1921-320x160-3840",14400,13200,1,1,"p3,076 RGB SMD1921 3840 гц 320*160 мм 40 шт","14 400","13 200"],
-  ["outdoor-p25-smd1415-320x160-3840",21600,19800,1,1,"p2,5 RGB SMD1415 3840 гц 320*160 мм 40 шт","21 600","19 800"],
-  ["outdoor-p391-ledart-smd2121-sizeunknown-3840",9900,9000,1,1,"p3,91 RGB SMD2121 3840 гц","9 900","9 000"],
-  ["outdoor-p391-ledart-smd2121-sizeunknown-7680",10400,9500,1,1,"p3,91 RGB SMD2121 7680 гц","10 400","9 500"],
-  ["indoor-p5-ledart-smd2121-320x160-refreshunknown",5800,5300,1,1,"p5 RGB-SMD2121 (внутрений ) 320*160мм 40 ШТ","5 800","5 300"],
-  ["indoor-p4-ledart-smd2121-256x256-refreshunknown",5800,5300,1,1,"p4 RGB SMD2121 256*256мм 40 шт","5 800","5 300"],
-  ["indoor-p3076-ledart-smd2121-320x160-refreshunknown",6700,6200,1,1,"р3 RGB SMD2121 320*160мм 40 ШТ","6 700","6 200"],
-  ["indoor-p25-ledart-smd2121-320x160-3840",8400,7700,1,1,"р2,5 RGB SMD2121 3840Гц (предзаказ) 320*160 мм 40 шт","8 400","7 700"],
-  ["indoor-p25-ledart-flex-smd2121-320x160-3840",13200,12100,1,1,"р2,5 RGB SMD2121 ГИБКИЙ 3840Гц 320*160 мм 40 шт","13 200","12 100"],
-  ["indoor-p2-ledart-smd1515-320x160-3840",11200,10200,1,1,"р2 RGB SMD1515 3840 гц 320*160 мм 40 шт","11 200","10 200"],
-  ["indoor-p186-ledart-smd1515-sizeunknown-3840",12000,11000,1,1,"р1,86 RGB SMD1515 3840Гц (внутренний)","12 000","11 000"],
-  ["indoor-p153-ledart-smd1212-320x160-3840",19300,17700,1,1,"р1,53 RGB SMD1212 3840 гц 320*160 мм 40 шт","19 300","17 700"],
-  ["indoor-p125-ledart-smd1010-320x160-3840",32300,29600,1,1,"p1,25 RGB SMD1010 3840 гц 320*160 мм 40 шт","32 300","29 600"],
-  ["ticker-ledart-p10-smd-red-bright",1700,1500,1,1,"p10- SMD красный супер яркий 320*160 мм, 60 шт","1 700","1 500"],
-  ["ticker-ledart-p10-smd-green-bright",1700,1500,1,1,"p10- SMD зеленый супер яркий 320*160 мм, 64 шт","1 700","1 500"],
-  ["ticker-ledart-p10-smd-green-no-flat",1700,1500,1,1,"p10- SMD зеленый без шлейфа 320*160 мм, 80 шт","1 700","1 500"],
-  ["ticker-ledart-p10-smd-white-bright",1700,1500,1,1,"p10- SMD белый супер яркий 320*160 мм, 60 шт","1 700","1 500"],
-  ["ticker-ledart-p10-dip-red-no-flat",2300,2200,1,1,"p10- DIP красный без шлейфа 320*160 мм 50 или 48шт","2 300","2 200"],
-  ["ticker-ledart-p10-dip-green-no-flat",3000,2800,1,1,"p10- DIP зеленый без шлейфа 320*160 мм 50 или 48шт","3 000","2 800"],
-  ["ticker-ledart-p10-dip-white",2700,2500,1,1,"p10- DIP белый 320*160 мм 50 или 48шт","2 700","2 500"],
-  ["ticker-ledart-p10-dip-blue",2600,2400,1,1,"p10- DIP синий 320*160 мм","2 600","2 400"],
-  ["ticker-ledart-p10-dip-dual",5200,4800,1,1,"p10 DIP 2 цвета 320*160 мм","5 200","4 800"],
-  ["ticker-ledart-p10-rgb-smd3535-4s",6300,5700,1,1,"p10 RGB4s-SMD3535 320*160 мм 40 шт","6 300","5 700"],
-  ["ticker-ledart-p10-rgb-smd3535-2s-1920",7400,6700,1,1,"p10 RGB2s-SMD3535 1920Гц 320*160 мм 40 шт","7 400","6 700"],
-  ["psu-ledart-rgb-slim-200w",3000,2800,2,2,"БП для RGB SLIM 5v-40A-200w","3 000","2 800"],
-  ["psu-ledart-mono-200w",3300,3000,2,2,"БП для монохромного модуля 5v-40A-200w","3 300","3 000"],
-  ["psu-ledart-rgb-slim-300w",8600,7900,2,2,"БП для RGB SLIM 5v-40A-300w","8 600","7 900"],
-  ["cabinet-aluminium-640-front",29200,26800,3,3,"Алюминевый кабинет (перед обслуживаия) 640*640мм","29 200","26 800"],
-  ["cabinet-aluminium-640-rear-doors",28000,25700,3,3,"Алюминевый кабинет с дверцами 640*640мм","28 000","25 700"],
-  ["cabinet-aluminium-960-rear-cooler",58500,53700,3,3,"Алюминевый кабинет с дверцами и куллером 960*960мм","58 500","53 700"],
-  ["cabinet-iron-960-open",16800,15400,3,3,"Открытый железный кабинет 960*960мм","16 800","15 400"],
-  ["cabinet-iron-960-closed",30500,28000,3,3,"Железный кабинет закрытый 960*960мм","30 500","28 000"],
-  ["cabinet-aluminium-500x1000-ledart-cables",34700,31800,3,3,"Алюминевый кабинет с ютп и питающим кабелем в комплекте 500мм*1000мм","34 700","31 800"],
-  ["profile-aluminium-25x90-5800-reinforced",10300,9500,2,2,"Алюминиевый профиль усилинный 25*90*5800","10 300","9 500"],
-  ["profile-aluminium-35x90-6000",5900,5500,2,2,"Алюминиевый профиль 35*90*6000","5 900","5 500"],
-  ["profile-aluminium-45x90-6000",6300,5800,2,3,"Алюминиевый профиль 45*90*6000","6 300","5 800"],
-  ["profile-aluminium-55x15-6000",7100,6500,2,3,"Алюминиевый профиль тонкий 55*15*6000","7 100","6 500"],
-  ["profile-aluminium-110x30-6000",14900,13700,2,3,"Алюминиевый двухсторонний профиль 110*30*6000","14 900","13 700"],
-  ["profile-aluminium-50x100-6000",11700,10800,3,3,"Алюминиевый профиль 50*100*6000","11 700","10 800"],
-  ["profile-iron-5011-3000",1500,1400,3,3,"Железный профиль 3м - 5011","1 500","1 400"],
-  ["corner-ledart-25x90",200,200,2,2,"Уголки услилинные 25*90","200","200"],
-  ["corner-ledart-35x90",200,200,2,2,"Уголки 35*90","200","200"],
-  ["corner-ledart-45x90",200,200,2,2,"Уголки 45*90","200","200"],
-  ["corner-ledart-55x15",200,200,2,2,"Уголки 55*15","200","200"],
-  ["magnet-m3-1317-pack500",14400,13200,2,2,"Магниты М3 упаковка 500шт 1317","14 400","13 200"],
-  ["magnet-m4-1317-pack500",14400,13200,2,2,"Магниты М4 упаковка 500шт 1317","14 400","13 200"],
-  ["magnet-m4-1313-pack500",14400,13200,2,2,"Магниты М4 упаковка 500шт 1313","14 400","13 200"],
-  ["magnet-m4-1408s-pack500",20800,19100,2,2,"Магниты М4 упаковка 500шт 1408S","20 800","19 100"],
-  ["magnet-m4-1413s-pack500",20800,19100,2,2,"Магниты М4 упаковка 500шт 1413S","20 800","19 100"],
-  ["magnet-m4-1417s-pack500",23600,21700,2,2,"Магниты М4 упаковка 500шт 1417S","23 600","21 700"],
-  ["panel-absen-p25-320x480",45500,41700,1,1,"р2,5 RGB SMD1515 3840Гц (ABSEN) - в кабинете 320*480","45 500","41 700"],
-  ["panel-absen-p2-320x480",68800,63200,1,1,"р2 RGB SMD1515 3840Гц (ABSEN) - в кабинете 320*480","68 800","63 200"],
-  ["panel-absen-p186-320x480",60800,55800,1,1,"р1,86 RGB SMD1515 3840Гц (ABSEN) - в кабинете 320*480","60 800","55 800"],
-  ["panel-ledtao-pro-p25-320x360",30400,27900,1,1,"р2,5 RGB SMD1515 3840Гц (LEDTAO PRO) - в кабинете 320*360","30 400","27 900"],
-  ["panel-ledtao-pro-p186-320x360",42400,38900,1,1,"р1,86 RGB SMD1515 3840Гц (LEDTAO PRO) - в кабинете 320*360","42 400","38 900"],
-  ["panel-absen-p153-640x480",720100,660700,1,1,"р1,53 RGB SMD1515 3840Гц (ABSEN) - в кабинете 640*480 кабинет+ принимающая карта + бп+ магниты","720 100","660 700"],
-  ["panel-klcob-p12-600x337p5",1089300,999400,1,1,"KLCOB (ABSEN) p1,2 3840 гц 600мм×337.5мм","1 089 300","999 400"],
-  ["rental-ledart-p391-smd2121-3840-package",291500,265000,1,1,"p3,91 RGB SMD2121 3840 гц кейс+кабинет+коннектор питающие и сигнальные","291 500 тг/м2","265 000 тг/м2"],
-  ["controller-hd-a3",43600,40000,3,3,"HD-A3+ wifi offline 1024*512, 2048*256, 3840*128, 256*2048","43 600","40 000"],
-  ["controller-hd-a4",104400,95800,3,3,"HD-A4 + wi-fi offline и online 1280*512, 2048*256, 3840*128, 256*2048","104 400","95 800"],
-  ["controller-hd-a5",98700,90500,3,3,"HD-A5 + wi-fi offline и online 1280*1024, 2048*256, 3840*128, 256*2048","98 700","90 500"],
-  ["controller-hd-a6",150300,137900,3,3,"HD-A6 + wi-fi offline и online 2048*1024, 2048*256, 3840*128, 256*2048","150 300","137 900"],
-  ["controller-hd-a7",596200,546900,3,3,"HD-A7 + wi-fi offline и online 5,2 млн -Асинхронный/ 5,2млн синхронный","596 200","546 900"],
-  ["controller-hd-a8",857000,786300,3,3,"HD-A8 + wi-fi offline и online 8,3 млн -Асинхронный/10.4млн синхронный","857 000","786 300"],
-  ["controller-novastar-tb40",105300,96600,3,3,"Отправляющая карта Novastar ТВ40 -wi-fi offline и online 1,3 млн пикселей (4096*1920)","105 300","96 600"],
-  ["controller-novastar-tb60",263800,242000,3,3,"Отправляющая карта Novastar ТВ60 wi-fi offline и online 2,3 млн пикселей","263 800","242 000"],
-  ["card-hd-r708",5700,5200,3,3,"Принимающая карта HD-R708","5 700","5 200"],
-  ["card-hd-r712",6200,5700,3,3,"Принимающая карта HD-R712","6 200","5 700"],
-  ["card-hd-r716",7300,6700,3,3,"Принимающая карта HD-R716","7 300","6 700"],
-  ["card-hd-r512",6000,5500,3,3,"Принимающая карта HD-R512","6 000","5 500"],
-  ["card-hd-r516",7300,6700,3,3,"Принимающая карта HD-R516","7 300","6 700"],
-  ["card-hd-r732",8900,8100,3,3,"Принимающая карта HD-R732","8 900","8 100"],
-  ["card-novastar-dh7508",7700,7100,3,3,"Принимающая карта NOVASTAR DH7508","7 700","7 100"],
-  ["card-novastar-dh7512-s",8900,8100,3,3,"Принимающая карта NOVASTAR DH7512-S","8 900","8 100"],
-  ["card-novastar-dh7516",10000,9200,3,3,"Принимающая карта NOVASTAR DH7516","10 000","9 200"],
-  ["card-ledtao-r508",5600,5100,3,3,"Принимающая карта LEDTAO - R508","5 600","5 100"],
-  ["card-ledtao-r512",5800,5300,3,3,"Принимающая карта LEDTAO - R512","5 800","5 300"],
-  ["card-ledtao-r516",6900,6400,3,3,"Принимающая карта LEDTAO - R516","6 900","6 400"],
-  ["controller-hd-vp210h",51600,47400,3,3,"Видеопроцессор HD-VP210H 1,3 млн пикселей","51 600","47 400"],
-  ["controller-hd-vp210s",42800,39300,3,3,"Видеопроцессор HD-VP210S 1,3 млн пикселей","42 800","39 300"],
-  ["controller-hd-vp210c",42800,39300,3,3,"Видеопроцессор HD-VP210C 1,3 млн пикселей","42 800","39 300"],
-  ["controller-hd-vp410c",80100,73500,3,3,"Видеопроцессор HD-VP410с 2,6 млн пикселей","80 100","73 500"],
-  ["controller-hd-vp410h",80100,73500,3,3,"Видеопроцессор HD-VP410H 2,6 млн пикселей","80 100","73 500"],
-  ["controller-hd-vp410s",75600,69400,3,3,"Видеопроцессор HD-VP410S 2,6 млн пикселей","75 600","69 400"],
-  ["controller-hd-vp620",167600,153700,3,3,"Видеопроцессор HD-VP620 3,9 млн пикселей","167 600","153 700"],
-  ["controller-hd-vp620a",174300,159900,3,3,"Видеопроцессор HD-VP620А 3,9 млн пикселей","174 300","159 900"],
-  ["controller-hd-vp820",236900,217400,3,3,"Видеопроцессор HD-VP820 5,2 млн пикселей","236 900","217 400"],
-  ["controller-hd-vp820a",275200,252500,3,3,"Видеопроцессор HD-VP820А 5,2 млн пикселей","275 200","252 500"],
-  ["controller-hd-vp1240a",372600,341800,3,3,"Видеопроцессор HD-VP1240A c wifi 7,8 млн пикселей","372 600","341 800"],
-  ["controller-hd-vp1640a",437700,401600,3,3,"Видеопроцессор HD-VP1640A с wifi 10,4 млн пикселей","437 700","401 600"],
-  ["controller-hd-vp1620s",343900,315500,3,3,"Видеопроцессор HD-VP1620S 10,4 млн пикселей","343 900","315 500"],
-  ["controller-hd-8000m-32",1605300,1472700,3,3,"Видеопроцессор HD-8000M-32, 24В 17,6млн пикселей","1 605 300","1 472 700"],
-  ["controller-ledtao-1102",41700,38200,4,4,"Видеопроцессор LEDTAO-1102 1,3 млн пикселей","41 700","38 200"],
-  ["controller-ledtao-1105p",74600,68400,4,4,"Видеопроцессор LEDTAO-1105P 3,25 млн пикселей","74 600","68 400"],
-  ["controller-ledtao-1306",166300,152600,4,4,"Видеопроцессор LEDTAO-1306 3,9 млн пикселей","166 300","152 600"],
-  ["controller-ledtao-1308",255700,234600,4,4,"Видеопроцессор LEDTAO-1308 5,2 млн пикселей","255 700","234 600"],
-  ["controller-ledtao-1310",286700,263000,4,4,"Видеопроцессор LEDTAO-1310 6,5 млн пикселей","286 700","263 000"],
-  ["controller-ledtao-2620",484900,444900,4,4,"Видеопроцессор LEDTAO-2620 13 млн пикселей","484 900","444 900"],
-  ["controller-ledtao-2620p",722400,662800,4,4,"Видеопроцессор LEDTAO-2620Р 13 млн пикселей","722 400","662 800"],
-  ["controller-ledtao-pro-200p",149100,136800,4,4,"Видеопроцессор LedTAO PRO -200P 3 млн пикселей","149 100","136 800"],
-  ["controller-ledtao-pro-600f",573200,525900,4,4,"Видеопроцессор LedTAO PRO 600F 8,3 млн пикселей","573 200","525 900"],
-  ["controller-novastar-v760",68800,63200,3,3,"Видеопроцессор Novastar V760 1,3 млн пикселей","68 800","63 200"],
-  ["controller-novastar-v960",119200,109300,3,3,"Видеопроцессор Novastar V960 2,6 млн пикселей","119 200","109 300"],
-  ["controller-novastar-v1060",282900,259600,3,3,"Видеопроцессор Novastar V1060 3,9 млн пикселей","282 900","259 600"],
-  ["controller-novastar-v6",282900,259600,3,4,"Видеопроцессор Novastar V6 3,9 млн пикселей","282 900","259 600"],
-  ["controller-novastar-v1160",434400,398500,3,4,"Видеопроцессор Novastar V1160 6.5 млн пикселей","434 400","398 500"],
-  ["controller-novastar-v10",434400,398500,3,4,"Видеопроцессор Novastar V10 6.5 млн пикселей","434 400","398 500"],
-  ["controller-novastar-v1260",1009000,925700,4,4,"Видеопроцессор Novastar V1260 10,4 млн пикселей","1 009 000","925 700"],
-  ["controller-novastar-v16",1009000,925700,4,4,"Видеопроцессор Novastar V16 10,4 млн пикселей","1 009 000","925 700"],
-  ["controller-hd-w3a",1200,1100,1,1,"HD-W3A для монохромных (без USB) 512*48 100 шт","1 200","1 100"],
-  ["controller-hd-w4a",1900,1700,1,1,"HD-W4A для монохромных (без USB) 768×64, 1024×48, 1536×32","1 900","1 700"],
-  ["controller-hd-w02",1900,1700,1,1,"HD-W02 для монохромных 512*32 80шт","1 900","1 700"],
-  ["controller-hd-w03",2800,2600,1,1,"HD-W03 для монохромных 1024*48 60шт","2 800","2 600"],
-  ["controller-hd-w04",2100,1900,1,1,"HD-W04 для монохромных 768*64 60шт","2 100","1 900"],
-  ["controller-hd-w60",2900,2700,1,1,"HD-W60 для монохромных 1024*32 60 шт","2 900","2 700"],
-  ["controller-hd-wf2",2500,2300,1,1,"HD -WF2 для RGB бег/стр, 8Мбайт памяти 1280*32, 768*64, 384*128","2 500","2 300"],
-  ["controller-hd-wf4",4500,4200,1,1,"HD -WF4 для RGB бег/стр 8Мбайт памяти 768*128","4 500","4 200"],
-  ["controller-hd-w62",6500,5900,1,1,"HD-W62 для монохромных 1024*64, 2048*32","6 500","5 900"],
-  ["controller-hd-w63",6500,5900,1,2,"HD-W63 для монохромных 1024*128, 2048*32","6 500","5 900"],
-  ["controller-hd-w64",13800,12700,1,2,"HD-W 64 для монохромных 1024*256, 3072*64","13 800","12 700"],
-  ["controller-hd-w6b",2300,2200,1,2,"HD-W6B для монохромных","2 300","2 200"],
-  ["controller-hd-w66",20900,19200,2,2,"HD-W 66 для монохромных 2048*512, 8192*128","20 900","19 200"],
-  ["controller-hd-d15",24700,22700,2,2,"HD-D15 512*48, 384*64, 192*128","24 700","22 700"],
-  ["controller-hd-d16",26000,23800,2,2,"HD-D16 640*64, 320*128","26 000","23 800"],
-  ["controller-hd-c16l",41000,37600,2,2,"HD-C16L +wi-fi 384*320, 1024*120, 240*512","41 000","37 600"],
-  ["cable-flat16p-1600",300,300,2,2,"Шлейф - 1,6м","300","300"],
-  ["cable-flat16p-1500",300,300,2,2,"Шлейф - 1,5м","300","300"],
-  ["cable-flat16p-1400",300,300,2,2,"Шлейф - 1,4м","300","300"],
-  ["cable-flat16p-1200",300,200,2,2,"Шлейф - 1.2м","300","200"],
-  ["cable-flat16p-1000",200,200,2,2,"Шлейф - 1.0 м","200","200"],
-  ["cable-flat16p-800",200,200,2,2,"Шлейф - 0.8 м -","200","200"],
-  ["cable-flat16p-600",100,100,2,2,"Шлейф - 0.6м","100","100"],
-  ["cable-flat16p-400",100,100,2,2,"Шлейф - 0.4 м","100","100"],
-  ["cable-flat16p-200",100,100,2,2,"Шлейф - 0,2 м","100","100"],
-  ["cable-flat16p-roll200000",15900,14600,2,2,"16P шлейф рулон 200м","15 900","14 600"],
-  ["cable-flat16p-roll76000",5200,4800,2,2,"16P шлейф рулон 76 м","5 200","4 800"],
-  ["cable-network-1100",500,400,2,2,"UTP кабель 1.1 метр","500","400"],
-  ["cable-network-1000",500,400,2,2,"UTP кабель 1 метр","500","400"],
-  ["cable-network-800",400,400,2,2,"UTP кабель 0.8 метр","400","400"],
-  ["cable-network-600",400,400,2,2,"UTP кабель 0.6 метр","400","400"],
-  ["cable-network-300",200,200,2,2,"UTP кабель 0.3 метр","200","200"]
- ];
- const supplier=NOVA_SUPPLIERS.find(s=>s.id==='ledart');
- if(supplier){
-  supplier.document=NOVA_LEDART_TIER_DOCUMENTS.dealer.document;
-  supplier.documents=NOVA_LEDART_TIER_DOCUMENTS;
- }
- const byKey=new Map(rows.map(r=>[r[0],r]));
- const source=(tier,page,identity,priceCell)=>({
-  supplier:'ledart',page,text:identity+' '+priceCell,
-  document:NOVA_LEDART_TIER_DOCUMENTS[tier].document,tier
- });
+ const ledart=NOVA_SUPPLIERS.find(s=>s.id==='ledart');
+ const ultra=NOVA_SUPPLIERS.find(s=>s.id==='ultra');
+ ledart.document=NOVA_LEDART_TIER_DOCUMENTS.dealer.document;
+ ledart.documents=NOVA_LEDART_TIER_DOCUMENTS;
+ const ledartByKey=new Map(NOVA_LEDART_PRICE_ROWS.map(([key,...data])=>[key,data]));
+ const ultraByKey=new Map(NOVA_ULTRA_PRICE_ROWS.map(([key,...data])=>[key,data]));
  for(const product of NOVA_PRODUCTS){
-  const row=byKey.get(product.key);
+  const [wholesale,dealer]=ledartByKey.get(product.key)||[];
+  const ultraRow=ultraByKey.get(product.key);
+  product.prices={};
+  product.sources={};
   product.ledartPrices={wholesale:null,dealer:null};
   product.ledartSources={wholesale:null,dealer:null};
-  if(!row)continue; // Unknown price stays unknown. No dealer fallback.
-  const [,wholesale,dealer,wholesalePage,dealerPage,identity,wholesaleCell,dealerCell]=row;
-  product.ledartPrices={wholesale,dealer};
-  product.ledartSources={
-   wholesale:source('wholesale',wholesalePage,identity,wholesaleCell),
-   dealer:source('dealer',dealerPage,identity,dealerCell)
-  };
-  // Compatibility fields deliberately refer to DEALER, never current tier.
-  product.prices.ledart=dealer;
-  product.sources.ledart=product.ledartSources.dealer;
-  product.ledartPage=dealerPage;
+  for(const [tier,data] of [['wholesale',wholesale],['dealer',dealer]]){
+   if(!Number.isFinite(data?.[2]))continue;
+   const [page,text,price]=data;
+   product.ledartPrices[tier]=price;
+   product.ledartSources[tier]={supplier:'ledart',tier,page,text,document:NOVA_LEDART_TIER_DOCUMENTS[tier].document};
+  }
+  if(Number.isFinite(product.ledartPrices.dealer)){
+   product.prices.ledart=product.ledartPrices.dealer;
+   product.sources.ledart=product.ledartSources.dealer;
+   product.ledartPage=product.sources.ledart.page;
+  }
+  if(ultraRow){
+   const [price,page,text]=ultraRow;
+   product.prices.ultra=price;
+   product.sources.ultra={supplier:'ultra',page,text,document:ultra.document};
+   product.ultraPage=page;
+  }
+  if(product.packSize){
+   product.unitPrices=Object.fromEntries(Object.entries(product.prices).map(([supplier,price])=>[supplier,price/product.packSize]));
+  }
  }
 })();
 globalThis.NOVA_LEDART_TIER_DOCUMENTS=NOVA_LEDART_TIER_DOCUMENTS;
@@ -621,7 +736,7 @@ function selectedBrand(product){product=product||packageProduct(els.type.value,e
 function limitsFit(l,w,h){if(!l?.verified||l.automatic===false||!Number.isFinite(l.maxPixels)||w*h>l.maxPixels)return false;if(l.rectangles?.length)return l.rectangles.some(([a,b])=>w<=a&&h<=b);return Number.isFinite(l.width)&&Number.isFinite(l.height)&&w<=l.width&&h<=l.height;}
 const products=()=>Array.isArray(globalThis.NOVA_PRODUCTS)?globalThis.NOVA_PRODUCTS:[];
 const suppliers=()=>Array.isArray(globalThis.NOVA_SUPPLIERS)?globalThis.NOVA_SUPPLIERS:[];
-const supplierName=id=>suppliers().find(x=>x.id===id)?.name||({ledart:'LEDART · сентябрь 2026',ultra:'ULTRA LED · файл «19 08»',mixed:'Комбинированная смета'}[id]||id);
+const supplierName=id=>suppliers().find(x=>x.id===id)?.name||({ledart:'LEDART · обновление 04.12.2026',ultra:'ULTRA LED · обновление 04.12.2026',mixed:'Комбинированная смета'}[id]||id);
 // Owner-confirmed package scope supplements, but never rewrites, literal PDF data.
 // P1.25 is the legacy project key for the owner's confirmed exact KLCOB P1.2 SKU.
 const USER_ABSEN_PACKAGES=Object.freeze({
@@ -657,14 +772,14 @@ function controlPrice(product,pxW,pxH){
 function moduleCandidates(type=els.type.value,pitch=els.pitch.value){if(type==='outdoor'&&pitch==='P3.91')return [];return products().filter(x=>x.kind==='module'&&x.automatic!==false&&x.type===type&&x.pitch===pitch&&Number.isFinite(x.mw)&&x.mw>0&&Number.isFinite(x.mh)&&x.mh>0&&Number.isFinite(x.pxw)&&x.pxw>0&&Number.isFinite(x.pxh)&&x.pxh>0);}
 function defaultModuleKey(type,pitch){
  const list=moduleCandidates(type,pitch),legacy=DATA[type]?.builds?.module?.pitches?.[pitch];
- return (list.find(x=>Number.isFinite(x.prices?.ledart)&&(!legacy||Math.abs(x.mw-legacy.mw*1000)<.001&&Math.abs(x.mh-legacy.mh*1000)<.001))||list.find(x=>productPrice(x).available)||list[0])?.key||'';
+ return (list.find(x=>productPrice(x).available&&(!legacy||Math.abs(x.mw-legacy.mw*1000)<.001&&Math.abs(x.mh-legacy.mh*1000)<.001))||list.find(x=>productPrice(x).available)||list[0])?.key||'';
 }
 let moduleOptionsSignature='';
 function populateModules(preferred){
  const list=moduleCandidates(),current=preferred??els.moduleSKU.value,signature=els.type.value+'|'+els.pitch.value+'|'+els.supplier.value+'|'+ledartTier;
  if(signature===moduleOptionsSignature&&preferred===undefined&&list.some(x=>x.key===current))return;
  moduleOptionsSignature=signature;els.moduleSKU.innerHTML='';
- for(const x of list){const q=productPrice(x);els.moduleSKU.add(new Option((x.label||x.model||x.pitch)+' · '+x.mw+' × '+x.mh+' мм · '+(x.smd?'SMD '+x.smd:'SMD не указан')+(x.refresh?' · '+x.refresh+' Гц':' · частота не подтверждена')+' · '+(q.available?q.price.toLocaleString('ru-RU')+' ₸':'нет цены в выбранном прайсе'),x.key));}
+ for(const x of list){const q=productPrice(x);els.moduleSKU.add(new Option((x.label||x.model||x.pitch)+' · '+x.mw+' × '+x.mh+' мм · '+(x.smd?'SMD '+x.smd:'SMD не указан')+(x.refresh?' · '+x.refresh+' Гц':' · частота не подтверждена')+(x.scan?' · 1/'+x.scan:'')+' · '+(q.available?q.price.toLocaleString('ru-RU')+' ₸':'нет цены в выбранном прайсе'),x.key));}
  if(list.some(x=>x.key===current))els.moduleSKU.value=current;else els.moduleSKU.value=defaultModuleKey(els.type.value,els.pitch.value);
  $('moduleSKUField').hidden=!['indoor','outdoor'].includes(els.type.value)||!list.length;
 }
